@@ -92,6 +92,10 @@ defaults -currentHost write com.apple.controlcenter Sound -int 18
 defaults -currentHost write -globalDomain NSStatusItemSpacing -int 1
 defaults -currentHost write -globalDomain NSStatusItemSelectionPadding -int 6
 
+# Never auto-hide the menu bar. Sketchybar draws over it, and keeping it visible
+# makes notification banners and windows stay below the bar
+defaults write NSGlobalDomain _HIHideMenuBar -bool false
+
 # Disable the “Are you sure you want to open this application?” dialog
 defaults write com.apple.LaunchServices LSQuarantine -bool false
 

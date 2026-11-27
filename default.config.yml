@@ -2,6 +2,7 @@
 configure_dotfiles: true
 configure_terminal: true
 configure_osx: true
+configure_sketchybar: true # false stops the service; the native menu bar shows again
 # personal or work. Don't change it here: override it in this machine's ./config.yml
 machine_type: 'personal'
 
@@ -16,7 +17,7 @@ homebrew_installed_packages:
   - dockutil
   - duti # TODO: Create tasks/duti.yml to automate default app associations
   - ffmpeg
-  # - FelixKratz/formulae/sketchybar # Not currently using. Loved it, but macOS notifications cover it
+  - FelixKratz/formulae/sketchybar
   - fzf # Used by tmux-sessionizer script
   - asmvik/formulae/yabai
   - gh
@@ -50,7 +51,7 @@ homebrew_taps:
   - buo/cask-upgrade
   - cameroncooke/axe
   - dannystewart/apps
-  # - FelixKratz/formulae # Dormant: only needed for sketchybar
+  - FelixKratz/formulae # For sketchybar
   - gromgit/brewtils # For taproom
   - xcodesorg/made # For xcodes
   - asmvik/formulae
@@ -72,6 +73,8 @@ common_homebrew_cask_apps:
   - deskpad # Experiment: Dedicated floating desktop for screensharing on Zoom
   - easyfind
   - font-meslo-lg-nerd-font # Not sure why a font is a cask, but ok
+  - font-sf-pro # SF Symbols glyphs in sketchybar
+  - font-sf-mono # Fixed-width clock digits in sketchybar
   - grandperspective
   - hammerspoon
   - hoppscotch

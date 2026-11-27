@@ -8,11 +8,10 @@ PILL_HEIGHT=30
 PILL_RADIUS=20
 
 sketchybar --bar \
-  height=40 \
+  height=37 \
   position=top \
-  color=0x00000000 \
-  y_offset=4 \
-  blur_radius=20
+  topmost=on \
+  color=0xff000000
 
 sketchybar --default \
   drawing=on \
@@ -20,7 +19,15 @@ sketchybar --default \
   label.font="SF Pro:Semibold:13" \
   icon.font="SF Pro:Bold:15" \
   padding_left=0 \
-  padding_right=0
+  padding_right=0 \
+  click_script="$CONFIG_DIR/plugins/reveal_menu_bar.sh"
+
+sketchybar --add item click_catcher center \
+           --set click_catcher \
+                 width=8000 \
+                 background.drawing=on \
+                 background.color=0x00000000 \
+                 background.height=37
 
 sketchybar --add item front_app left \
            --set front_app \
@@ -32,19 +39,145 @@ sketchybar --add item front_app left \
                  script="$CONFIG_DIR/plugins/front_app.sh" \
            --subscribe front_app front_app_switched
 
-sketchybar --add alias "Control Center,Clock" right \
-           --set "Control Center,Clock" \
-                 padding_right=-8
+sketchybar --add item clock_period right \
+           --set clock_period \
+                 label.color=$WHITE \
+                 label.padding_left=3 \
+                 label.padding_right=14 \
+                 icon.drawing=off
 
-sketchybar --add alias "Control Center,WiFi" right
+sketchybar --add item clock_time right \
+           --set clock_time \
+                 label.font="SF Mono:Semibold:13" \
+                 label.color=$WHITE \
+                 label.padding_left=8 \
+                 label.padding_right=0 \
+                 icon.drawing=off
 
-sketchybar --add alias "Control Center,Battery" right
+sketchybar --add item clock right \
+           --set clock \
+                 update_freq=1 \
+                 label.color=$WHITE \
+                 label.padding_left=8 \
+                 label.padding_right=0 \
+                 icon.drawing=off \
+                 script="$CONFIG_DIR/plugins/clock.sh"
 
-sketchybar --add alias "Control Center,Sound" right
+sketchybar --add item wifi right \
+           --set wifi \
+                 icon.font="SF Pro:Regular:16" \
+                 icon.padding_left=8 \
+                 icon.padding_right=8 \
+                 label.drawing=off \
+                 update_freq=30 \
+                 script="$CONFIG_DIR/plugins/wifi.sh" \
+           --subscribe wifi wifi_change system_woke
+
+sketchybar --add item battery right \
+           --set battery \
+                 update_freq=120 \
+                 icon.font="SF Pro:Semibold:13" \
+                 icon.color=$WHITE \
+                 icon.padding_left=8 \
+                 icon.padding_right=6 \
+                 label.font="SF Pro:Regular:16" \
+                 label.color=$WHITE \
+                 label.padding_right=8 \
+                 script="$CONFIG_DIR/plugins/battery.sh" \
+           --subscribe battery power_source_change system_woke
+
+sketchybar --add item bluetooth right \
+           --set bluetooth \
+                 update_freq=10 \
+                 icon.font="SF Pro:Regular:16" \
+                 icon.color=$WHITE \
+                 icon.padding_left=8 \
+                 icon.padding_right=8 \
+                 label.color=$WHITE \
+                 label.padding_right=8 \
+                 label.drawing=off \
+                 click_script="" \
+                 script="$CONFIG_DIR/plugins/bluetooth.sh" \
+           --subscribe bluetooth system_woke mouse.clicked
+
+sketchybar --add item vpn right \
+           --set vpn \
+                 update_freq=10 \
+                 icon="􀞚" \
+                 icon.font="SF Pro:Regular:15" \
+                 icon.color=$WHITE \
+                 icon.padding_left=8 \
+                 icon.padding_right=4 \
+                 label.color=$WHITE \
+                 label.padding_right=8 \
+                 script="$CONFIG_DIR/plugins/vpn.sh" \
+           --subscribe vpn system_woke
+
+sketchybar --add event input_change AppleSelectedInputSourcesChangedNotification \
+           --add item input right \
+           --set input \
+                 icon.drawing=off \
+                 label.color=$WHITE \
+                 label.padding_left=14 \
+                 label.padding_right=8 \
+                 script="$CONFIG_DIR/plugins/input.sh" \
+           --subscribe input input_change
+
+sketchybar --add item pill_gap right \
+           --set pill_gap width=8
+
+sketchybar --add item ram right \
+           --set ram \
+                 update_freq=5 \
+                 icon="􀫦" \
+                 icon.font="SF Pro:Regular:15" \
+                 icon.padding_left=8 \
+                 icon.padding_right=6 \
+                 label.width=45 \
+                 label.align=right \
+                 label.padding_right=14 \
+                 script="$CONFIG_DIR/plugins/ram.sh"
+
+sketchybar --add graph cpu right 40 \
+           --set cpu \
+                 update_freq=2 \
+                 icon="􀧓" \
+                 icon.font="SF Pro:Regular:15" \
+                 icon.color=$WHITE \
+                 icon.padding_left=14 \
+                 icon.padding_right=6 \
+                 graph.color=$WHITE \
+                 graph.fill_color=0x40ffffff \
+                 graph.line_width=1 \
+                 label.color=$WHITE \
+                 label.width=51 \
+                 label.align=right \
+                 label.padding_right=14 \
+                 background.height=20 \
+                 background.drawing=on \
+                 background.color=0x00000000 \
+                 script="$CONFIG_DIR/plugins/cpu.sh"
+
+sketchybar --add bracket stats_group \
+             ram \
+             cpu \
+           --set stats_group \
+                 background.color=$PILL_COLOR \
+                 background.height=$PILL_HEIGHT \
+                 background.corner_radius=$PILL_RADIUS \
+                 background.border_width=$PILL_BORDER_WIDTH \
+                 background.border_color=$PILL_BORDER \
+                 blur_radius=4
 
 sketchybar --add bracket right_group \
-             "Control Center,Clock" \
-             "Control Center,Sound" \
+             clock_period \
+             clock_time \
+             clock \
+             wifi \
+             battery \
+             bluetooth \
+             vpn \
+             input \
            --set right_group \
                  background.color=$PILL_COLOR \
                  background.height=$PILL_HEIGHT \

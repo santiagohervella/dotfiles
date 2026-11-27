@@ -1,20 +1,22 @@
 #!/bin/bash
 
-PERCENTAGE="$(pmset -g batt | grep -Eo "\d+%" | cut -d% -f1)"
-CHARGING="$(pmset -g batt | grep 'AC Power')"
+BATTERY="$(pmset -g batt)"
+PERCENTAGE="$(echo "$BATTERY" | grep -Eo "\d+%" | cut -d% -f1)"
 
 if [ "$PERCENTAGE" = "" ]; then
   exit 0
 fi
 
-if [[ "$CHARGING" != "" ]]; then
-  ICON=$'\xef\x89\xa3'
-else
-  ICON=""
+case "$PERCENTAGE" in
+  9[0-9]|100) ICON="􀛨" ;;
+  [6-8][0-9]) ICON="􀺸" ;;
+  [3-5][0-9]) ICON="􀺶" ;;
+  [1-2][0-9]) ICON="􀛩" ;;
+  *) ICON="􀛪" ;;
+esac
+
+if echo "$BATTERY" | grep -q "AC Power"; then
+  ICON="􀢋"
 fi
 
-sketchybar --set "$NAME" \
-  icon="$ICON" \
-  icon.drawing=$([ -n "$ICON" ] && echo "on" || echo "off") \
-  icon.font="MesloLGS Nerd Font:Bold:16.0" \
-  label="${PERCENTAGE}%"
+sketchybar --set "$NAME" icon="${PERCENTAGE}%" label="$ICON"
