@@ -105,6 +105,7 @@ Without the `greedy` flag, apps that are set to autoupdate will not update via t
   - Navigate to `~/.config/keyboard-maestro` and double click on the appropriate macro library. In the popup window, click "Insert" to import the macros
   - Fill in all the sensitive information in each macro that has "FILL ME IN" anywhere
   - Add the license (stored in 1Password)
+  - In general settings, check the box to start Keyboard Maestro Engine at login
 - Bartender
   - Add the license (stored in 1Password)
   - In general settings, check the box to start Bartender at login
