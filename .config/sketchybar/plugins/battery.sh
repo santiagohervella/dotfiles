@@ -15,8 +15,12 @@ case "$PERCENTAGE" in
   *) ICON="􀛪" ;;
 esac
 
+COLOR=0xffffffff
+
 if echo "$BATTERY" | grep -q "AC Power"; then
   ICON="􀢋"
+elif [ "$PERCENTAGE" -le 20 ]; then
+  COLOR=0xffff453a
 fi
 
-sketchybar --set "$NAME" icon="${PERCENTAGE}%" label="$ICON"
+sketchybar --set "$NAME" icon="${PERCENTAGE}%" label="$ICON" icon.color=$COLOR label.color=$COLOR

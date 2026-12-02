@@ -1,14 +1,16 @@
 #!/usr/bin/env sh
 
 WHITE=0xffffffff
-PILL_COLOR=0xff000000
-PILL_BORDER=0x30ffffff
-PILL_BORDER_WIDTH=2
-PILL_HEIGHT=30
-PILL_RADIUS=20
+PILL="background.color=0xff000000 \
+background.height=30 \
+background.corner_radius=20 \
+background.border_width=2 \
+background.border_color=0x30ffffff \
+blur_radius=4"
+
+sketchybar --hotload on
 
 sketchybar --bar \
-  height=37 \
   position=top \
   topmost=on \
   color=0xff000000
@@ -26,8 +28,13 @@ sketchybar --add item click_catcher center \
            --set click_catcher \
                  width=8000 \
                  background.drawing=on \
-                 background.color=0x00000000 \
-                 background.height=37
+                 background.color=0x00000000
+
+sketchybar --add item menu_bar_height left \
+           --set menu_bar_height \
+                 drawing=off \
+                 script="$CONFIG_DIR/plugins/menu_bar_height.sh" \
+           --subscribe menu_bar_height display_change system_woke
 
 sketchybar --add item front_app left \
            --set front_app \
@@ -56,12 +63,10 @@ sketchybar --add item clock_time right \
 
 sketchybar --add item clock right \
            --set clock \
-                 update_freq=1 \
                  label.color=$WHITE \
                  label.padding_left=8 \
                  label.padding_right=0 \
-                 icon.drawing=off \
-                 script="$CONFIG_DIR/plugins/clock.sh"
+                 icon.drawing=off
 
 sketchybar --add item wifi right \
            --set wifi \
@@ -69,6 +74,9 @@ sketchybar --add item wifi right \
                  icon.padding_left=8 \
                  icon.padding_right=8 \
                  label.drawing=off \
+                 background.drawing=on \
+                 background.color=0x00000000 \
+                 background.image.scale=0.5 \
                  update_freq=30 \
                  script="$CONFIG_DIR/plugins/wifi.sh" \
            --subscribe wifi wifi_change system_woke
@@ -158,16 +166,8 @@ sketchybar --add graph cpu right 40 \
                  background.color=0x00000000 \
                  script="$CONFIG_DIR/plugins/cpu.sh"
 
-sketchybar --add bracket stats_group \
-             ram \
-             cpu \
-           --set stats_group \
-                 background.color=$PILL_COLOR \
-                 background.height=$PILL_HEIGHT \
-                 background.corner_radius=$PILL_RADIUS \
-                 background.border_width=$PILL_BORDER_WIDTH \
-                 background.border_color=$PILL_BORDER \
-                 blur_radius=4
+sketchybar --add bracket stats_group ram cpu \
+           --set stats_group $PILL
 
 sketchybar --add bracket right_group \
              clock_period \
@@ -178,22 +178,12 @@ sketchybar --add bracket right_group \
              bluetooth \
              vpn \
              input \
-           --set right_group \
-                 background.color=$PILL_COLOR \
-                 background.height=$PILL_HEIGHT \
-                 background.corner_radius=$PILL_RADIUS \
-                 background.border_width=$PILL_BORDER_WIDTH \
-                 background.border_color=$PILL_BORDER \
-                 blur_radius=4
+           --set right_group $PILL
 
-sketchybar --add bracket left_app \
-             front_app \
-           --set left_app \
-                 background.color=$PILL_COLOR \
-                 background.height=$PILL_HEIGHT \
-                 background.corner_radius=$PILL_RADIUS \
-                 background.border_width=$PILL_BORDER_WIDTH \
-                 background.border_color=$PILL_BORDER \
-                 blur_radius=4
+sketchybar --add bracket left_app front_app \
+           --set left_app $PILL
 
 sketchybar --update
+
+pkill -f "$CONFIG_DIR/plugins/clock.sh"
+"$CONFIG_DIR/plugins/clock.sh" &
