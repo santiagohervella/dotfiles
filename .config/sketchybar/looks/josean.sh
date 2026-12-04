@@ -19,3 +19,6 @@ FRONT_APP_STYLE="background.drawing=on \
 background.color=0xff2cf9ed \
 background.height=24 \
 background.corner_radius=5"
+
+POPUP_STYLE="popup.background.color=0xff003547 \
+popup.background.corner_radius=5"

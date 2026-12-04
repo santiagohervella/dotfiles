@@ -21,3 +21,8 @@ background.border_color=0x30ffffff"
 
 FRONT_APP_COLOR=$TEXT_COLOR
 FRONT_APP_STYLE=$GROUP_STYLE
+
+POPUP_STYLE="popup.background.color=0xff000000 \
+popup.background.corner_radius=12 \
+popup.background.border_width=2 \
+popup.background.border_color=0x30ffffff"

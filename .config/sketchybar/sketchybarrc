@@ -153,6 +153,53 @@ add_input() {
   MEMBERS+=(input)
 }
 
+add_top_processes() {
+  sketchybar --set "$1" \
+                   click_script="" \
+                   popup.align=right \
+                   popup.y_offset=6 \
+                   popup.height=28 \
+                   popup.blur_radius=30 \
+                   $POPUP_STYLE \
+             --subscribe "$1" mouse.clicked mouse.exited.global
+
+  sketchybar --add item "$1.header" "popup.$1" \
+             --set "$1.header" \
+                   icon="$2" \
+                   icon.font="SF Pro:Bold:$LABEL_SIZE" \
+                   icon.width=242 \
+                   icon.padding_left=12 \
+                   label.font="SF Pro:Bold:$LABEL_SIZE" \
+                   label.width=82 \
+                   label.align=right \
+                   label.padding_right=12 \
+                   background.drawing=on \
+                   background.color=0x00000000 \
+                   background.border_color=0x20ffffff \
+                   background.border_width=1 \
+                   background.height=1 \
+                   background.y_offset=-14 \
+                   click_script="sketchybar --set $1 popup.drawing=off"
+
+  for ROW in $(seq 1 "$3"); do
+    sketchybar --add item "$1.top.$ROW" "popup.$1" \
+               --set "$1.top.$ROW" \
+                     icon.font="SF Pro:Medium:$LABEL_SIZE" \
+                     icon.width=242 \
+                     icon.padding_left=44 \
+                     label.font="SF Mono:Medium:$((LABEL_SIZE - 1))" \
+                     label.color=$MUTED_COLOR \
+                     label.width=82 \
+                     label.align=right \
+                     label.padding_right=12 \
+                     background.drawing=on \
+                     background.color=0x00000000 \
+                     background.image.padding_left=12 \
+                     background.image.scale=0.6 \
+                     click_script="sketchybar --set $1 popup.drawing=off"
+  done
+}
+
 add_ram() {
   sketchybar --add item ram right \
              --set ram \
@@ -166,6 +213,7 @@ add_ram() {
                    label.padding_right=8 \
                    script="$CONFIG_DIR/plugins/ram.sh"
 
+  add_top_processes ram "Memory pressure" 15
   MEMBERS+=(ram)
 }
 
@@ -188,6 +236,7 @@ add_cpu() {
                    background.color=0x00000000 \
                    script="$CONFIG_DIR/plugins/cpu.sh"
 
+  add_top_processes cpu "CPU usage" 10
   MEMBERS+=(cpu)
 }
 
