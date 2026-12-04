@@ -90,7 +90,7 @@ common_homebrew_cask_apps:
   - obsidian
   - omnifocus
   - postman
-  - raycast
+  - tinycast
   - tailscale
   - transnomino
   - uhk-agent

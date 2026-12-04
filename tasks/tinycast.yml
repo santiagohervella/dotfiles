@@ -1,0 +1,5 @@
+---
+- name: Restore Tinycast custom commands, aliases, and hotkeys
+  command: "{{ ansible_env.HOME }}/.config/tinycast/custom-commands restore"
+  register: tinycast_restore
+  changed_when: "'Restored' in tinycast_restore.stdout"

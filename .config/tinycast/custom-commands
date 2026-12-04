@@ -1,0 +1,138 @@
+#!/usr/bin/python3 -I
+
+import json
+import os
+import plistlib
+import re
+import subprocess
+import sys
+import tempfile
+import time
+
+DOMAIN = "com.abueammar.tinycast"
+SAVED_PATH = os.path.join(os.path.dirname(os.path.realpath(__file__)), "custom-commands.json")
+HOME = os.path.expanduser("~")
+CONFIG_DIRS = {os.path.join(HOME, ".config"), os.path.realpath(os.path.join(HOME, ".config"))}
+ALIAS_PREFIX = "custom-command:"
+HOTKEY_PREFIX = "hotkey.customCommand."
+BOUND_KEY = "boundCustomCommandIDs"
+
+
+def read_domain():
+    result = subprocess.run(["defaults", "export", DOMAIN, "-"], capture_output=True)
+    if result.returncode != 0 or not result.stdout:
+        return {}
+    return plistlib.loads(result.stdout)
+
+
+def write_domain(domain):
+    with tempfile.NamedTemporaryFile(suffix=".plist", delete=False) as file:
+        plistlib.dump(domain, file)
+    subprocess.run(["defaults", "import", DOMAIN, file.name], check=True)
+    os.unlink(file.name)
+
+
+def config_relative(path):
+    for config_dir in CONFIG_DIRS:
+        if path.startswith(config_dir + "/"):
+            return os.path.relpath(path, config_dir)
+    return None
+
+
+def portable_command(command):
+    def replace(match):
+        relative = config_relative(match.group(1))
+        return f'"$HOME/.config/{relative}"' if relative else match.group(0)
+
+    return re.sub(r"'(/[^']*)'", replace, command)
+
+
+def portable_directory(directory):
+    relative = config_relative(os.path.expanduser(directory))
+    return f"~/.config/{relative}" if relative else directory
+
+
+def entry_id(command):
+    return command["id"].lower()
+
+
+def extract(domain):
+    commands = json.loads(domain.get("customCommands", b"[]"))
+    aliases = domain.get("launcherAliases", {})
+    extracted = []
+    for command in commands:
+        alias = aliases.get(ALIAS_PREFIX + entry_id(command))
+        hotkey = domain.get(HOTKEY_PREFIX + entry_id(command))
+        extracted.append({
+            **command,
+            **({"alias": alias} if alias else {}),
+            **({"hotkey": json.loads(hotkey)} if hotkey else {}),
+        })
+    return extracted
+
+
+def merge(domain, saved):
+    merged = {key: value for key, value in domain.items() if not key.startswith(HOTKEY_PREFIX)}
+    commands = [{k: v for k, v in command.items() if k not in ("alias", "hotkey")} for command in saved]
+    merged["customCommands"] = json.dumps(commands, separators=(",", ":")).encode()
+    merged["launcherAliases"] = {
+        **{key: value for key, value in domain.get("launcherAliases", {}).items() if not key.startswith(ALIAS_PREFIX)},
+        **{ALIAS_PREFIX + entry_id(command): command["alias"] for command in saved if "alias" in command},
+    }
+    merged.update({
+        HOTKEY_PREFIX + entry_id(command): json.dumps(command["hotkey"], separators=(",", ":"))
+        for command in saved
+        if "hotkey" in command
+    })
+    merged[BOUND_KEY] = sorted(entry_id(command) for command in saved if "hotkey" in command)
+    return merged
+
+
+def is_running():
+    return subprocess.run(["pgrep", "-x", "Tinycast"], capture_output=True).returncode == 0
+
+
+def quit_tinycast():
+    subprocess.run(["osascript", "-e", 'quit app "Tinycast"'], check=True)
+    deadline = time.time() + 30
+    while is_running():
+        if time.time() > deadline:
+            sys.exit("Tinycast did not quit")
+        time.sleep(0.2)
+
+
+def save():
+    commands = [
+        {
+            **command,
+            "command": portable_command(command["command"]),
+            **({"workingDirectory": portable_directory(command["workingDirectory"])} if "workingDirectory" in command else {}),
+        }
+        for command in extract(read_domain())
+    ]
+    with open(SAVED_PATH, "w") as file:
+        json.dump(commands, file, indent=2, sort_keys=True)
+        file.write("\n")
+    print(f"Saved {len(commands)} custom commands to {SAVED_PATH}")
+
+
+def restore():
+    with open(SAVED_PATH) as file:
+        saved = json.load(file)
+    if extract(read_domain()) == saved:
+        print("Tinycast custom commands already up to date")
+        return
+    was_running = is_running()
+    if was_running:
+        quit_tinycast()
+    write_domain(merge(read_domain(), saved))
+    if was_running:
+        subprocess.run(["open", "-a", "Tinycast"], check=True)
+    print(f"Restored {len(saved)} custom commands")
+
+
+if __name__ == "__main__":
+    actions = {"save": save, "restore": restore}
+    if len(sys.argv) != 2 or sys.argv[1] not in actions:
+        sys.exit(f"usage: {os.path.basename(sys.argv[0])} save|restore")
+    actions[sys.argv[1]]()

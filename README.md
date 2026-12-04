@@ -83,12 +83,10 @@ Without the `greedy` flag, apps that are set to autoupdate will not update via t
 - Set up TouchID if on a MacBook
 - Sign into 1Password
 - Sign into iCloud
-- Raycast
-  - Set up Raycast settings by navigating to `~/.config/raycast/` and double clicking on the latest `.rayconfig` file
-  - Go to Script Commands under Extensions in preferences and manually set the aliases for any scripts
-    - rr -> Rather reasonable size
-    - ps -> Presentation size
-    - rz -> Zoom size
+- Tinycast
+  - Turn on Settings → Backup → Sync settings file so it picks up `~/.config/tinycast/settings.json`
+  - Custom commands, their aliases, and their hotkeys are restored by the playbook from `~/.config/tinycast/custom-commands.json`
+  - After changing any of them in Tinycast, run `~/.config/tinycast/custom-commands save` and commit the JSON
 - Manually sign into the Mac App Store
   - Programatic installation of apps from the Mac App Store will fail if you don't manually sign in beforehand.
   - Only previously purchased apps can be installed
@@ -128,7 +126,7 @@ Without the `greedy` flag, apps that are set to autoupdate will not update via t
     - Hammerspoon
     - Keyboard Maestro
     - Keyboard Maestro Engine
-    - Raycast
+    - Tinycast
     - Supercharge
     - zoom.us
   - Full Disk Access
@@ -153,7 +151,7 @@ Without the `greedy` flag, apps that are set to autoupdate will not update via t
     - Bartender 5
     - Arc
     - Keyboard Maestro
-    - Raycast
+    - Tinycast
     - Slack
     - zoom.us
 - Adjust notifications

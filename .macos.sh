@@ -580,7 +580,7 @@ apps_to_startup=(
   "Hammerspoon"
   # "iStat Menus" # TODO: Does this need to be here?
   # "Karabiner-Elements" # TODO: Does this need to be here?
-  "Raycast"
+  "Tinycast"
   "Supercharge"
   "Menu Bar Calendar"
 )
