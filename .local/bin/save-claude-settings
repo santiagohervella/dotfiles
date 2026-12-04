@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+
+dotfiles="$(cd "$(dirname "$(realpath "$0")")/../.." && pwd)"
+cp "$HOME/.claude/settings.json" "$dotfiles/.claude/settings.json"
+echo "Saved ~/.claude/settings.json to $dotfiles/.claude/settings.json"

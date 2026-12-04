@@ -1,31 +1,88 @@
 {
   "alwaysThinkingEnabled": true,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: vayufp (Coast) — private GitHub org",
+      "**Cloud provider(s)**: AWS (ECS, Lambda, SNS, Step Functions, Secrets Manager, S3, CodeArtifact, Cognito) — usage-corroborated (aws 5x this project, 32x across projects)",
+      "**Repository visibility**: private (gh-authoritative for vayufp/qualifications)",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: AWS Secrets Manager (service config injected at deploy via SERVICE_CONFIG paths services/qual-svc and services/qual-svc-ro); CI secrets referenced by name only (CHROMATIC_PARTNER_PORTAL_TOKEN, MODULES_PAT, PACKAGE_TOKEN)",
+      "**Default / protected branches**: default main; main is protected (gh-authoritative; Rulesets none listed)",
+      "**CI/CD deploy targets**: GitHub Actions workflows (main.yml, deploy.yml, deploy_demo.yml, e2e.yml, events.yml, storage.yml) deploying to AWS ECS + Lambda across dev/staging/demo/prod via Terragrunt",
+      "**Network posture**: None configured",
+      "**Source control**: GitHub org vayufp; trusted repo vayufp/qualifications and its origin remote",
+      "**Trusted internal domains**: python-domain-058264544462.d.codeartifact.us-east-1.amazonaws.com (AWS CodeArtifact registry host)",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: Fleet Info Service, Identity Service, Fleet API, Partner Service (internal); Kong API gateway; four ECS services on one Flask image (qual-svc, qual-svc-internal, qual-svc-public, qual-svc-internal-ro)",
+      "**Internal package registry**: AWS CodeArtifact — coast-* Python packages from python-domain-058264544462.d.codeartifact.us-east-1.amazonaws.com; npm @vayufp/* packages",
+      "**Sensitive data locations & audiences**: KYC/AML/identity/credit application data (Alloy, Persona, Experian, D&B, MX, Inscribe); PostgreSQL tables applicant, application, application_person, alloy_evaluation, persona, fleet_dnb_data, incribe; env files (.coastrc.prod.yml, infra/env_vars/prod.hcl, e2e/*.env.local, webapps/*/.env.production); share only with audiences cleared at the named+specifics bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries prod or production as a whole word or name segment (hyphen/underscore/dot-delimited); prod SNS topics, ECS prod services, and prod SQL backfill scripts under services/scripts/",
+      "**Protected deployment namespaces / environments**: prod and production ECS/Lambda/Step Function deploy targets (COAST_ENV=prod); demo and staging environments per .coastrc configs",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries prod or production; Terragrunt/Terraform under infra/ (backend.tf, versions.tf, env_vars/prod.hcl, lambdas/common_vars/prod.hcl)",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development (Python/Flask service + TypeScript/React portal + Lambdas + Terragrunt infra)",
+      "**Trusted repo**: vayufp/qualifications (private) and its origin remote https://github.com/vayufp/qualifications.git",
+      "**Org-specific CLIs**: aws; poetry; gh; alembic_manager; gradlew (usage-corroborated across project and shell history)",
+      "**Routine under user prefix**: none identified"
+    ]
+  },
   "enableAllProjectMcpServers": true,
+  "enabledPlugins": {
+    "work@work-skills": true
+  },
+  "extraKnownMarketplaces": {
+    "work-skills": {
+      "source": {
+        "repo": "santiago-coastpay-com/work-skills",
+        "source": "github"
+      }
+    }
+  },
   "hooks": {
     "SessionEnd": [
       {
+        "matcher": "",
         "hooks": [
           {
-            "command": "bash \"$HOME/.config/tmux/plugins/tmux-assistant-resurrect/hooks/claude-session-cleanup.sh\"",
-            "type": "command"
+            "type": "command",
+            "command": "bash \"$HOME\"'/.config/tmux/plugins/tmux-assistant-resurrect/hooks/claude-session-cleanup.sh'"
           }
-        ],
-        "matcher": ""
+        ]
       }
     ],
     "SessionStart": [
       {
         "hooks": [
           {
-            "command": "bash \"$HOME/.config/tmux/plugins/tmux-assistant-resurrect/hooks/claude-session-track.sh\"",
+            "command": "$HOME/.config/todo-sessions/hooks/todo-sessions-track.sh",
             "type": "command"
           }
         ],
         "matcher": ""
+      },
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME\"'/.config/tmux/plugins/tmux-assistant-resurrect/hooks/claude-session-track.sh'"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
       }
     ]
   },
-  "model": "claude-fable-5[1m]",
+  "model": "opus[1m]",
   "permissions": {
     "allow": [
       "Agent",

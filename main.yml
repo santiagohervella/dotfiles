@@ -32,6 +32,10 @@
       when: configure_dotfiles
       tags: ["dotfiles"]
 
+    - import_tasks: tasks/claude.yml
+      when: configure_dotfiles
+      tags: ["dotfiles"]
+
     - import_tasks: tasks/macos.yml
       when: configure_osx
       tags: ["osx"]

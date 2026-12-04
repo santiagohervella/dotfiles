@@ -1,0 +1,7 @@
+---
+- name: Copy Claude Code settings if they don't exist yet
+  copy:
+    src: "{{ playbook_dir }}/.claude/settings.json"
+    dest: "{{ ansible_env.HOME }}/.claude/settings.json"
+    force: no
+    mode: "0600"
