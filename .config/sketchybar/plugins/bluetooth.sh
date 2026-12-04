@@ -7,10 +7,13 @@ if [ "$SENDER" = "mouse.clicked" ]; then
   exit 0
 fi
 
-DEVICE="$(system_profiler -json SPBluetoothDataType | jq -c '
+AUDIO_DEVICES="$(system_profiler -json SPAudioDataType | jq -c '[.SPAudioDataType[0]._items[]._name]')"
+
+DEVICE="$(system_profiler -json SPBluetoothDataType | jq -c --argjson audio "$AUDIO_DEVICES" '
   .SPBluetoothDataType[0].device_connected // []
   | map(to_entries[0])
   | map(select(.value.device_minorType | IN("Headphones", "Headset", "Speaker")))
+  | map(select(.key | IN($audio[])))
   | first // empty
   | {
       name: .key,
