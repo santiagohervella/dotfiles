@@ -5,13 +5,20 @@
       - stow
     state: present
 
-- name: Remove files that will conflict with Stow
+- name: Check for files that will conflict with Stow
   loop:
     - .bashrc
     - .zshrc
     - .profile
-  ansible.builtin.file:
+  ansible.builtin.stat:
     path: "{{ ansible_env.HOME }}/{{ item }}"
+  register: stow_conflicts
+
+- name: Remove files that will conflict with Stow
+  loop: "{{ stow_conflicts.results }}"
+  when: item.stat.exists and not item.stat.islnk
+  ansible.builtin.file:
+    path: "{{ item.stat.path }}"
     state: absent
 
 - name: Run stow
