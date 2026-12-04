@@ -6,4 +6,4 @@ venv
 # Root-level allowlist: stow ONLY these entries into $HOME.
 # Everything else at the dotfiles repo root is ignored.
 # To stow a new file/dir, add its name (regex-escaped) to the allowed list below.
-^/(?!(\.claude|\.config|\.gitconfig|\.ideavimrc|\.inputrc|\.local|\.mcp\.json|\.vimrc|\.zshrc)(/|$)).+
+^/(?!(\.claude|\.config|\.gitconfig|\.ideavimrc|\.inputrc|\.local|\.mcp\.json|\.vimrc|\.zprofile|\.zshrc)(/|$)).+

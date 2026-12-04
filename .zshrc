@@ -22,12 +22,6 @@ fi
 # This is so programs don't look for config files in application support
 export XDG_CONFIG_HOME="$HOME/.config"
 
-# Everything we want to use globally through Python needs to be in the PATH
-# ansible and friends primarily
-export PATH="$HOME/Library/Python/3.9/bin:$PATH"
-# homebrew installed tools should be in the PATH
-export PATH="/opt/homebrew/bin:$PATH"
-
 # Custom scripts stored in ./.local/bin/ should be in the PATH
 export PATH="$HOME/.local/bin:$PATH"
 
