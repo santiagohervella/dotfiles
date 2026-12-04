@@ -1,0 +1,20 @@
+#!/bin/bash
+
+CONFIG_DIR="$(cd "$(dirname "$0")" && pwd)"
+LOOKS="$(ls "$CONFIG_DIR/looks" | sed 's/\.sh$//')"
+
+source "$CONFIG_DIR/look.sh"
+
+if [ -z "$1" ]; then
+  echo "$LOOKS" | sed "s/^$LOOK\$/$LOOK (current)/"
+  exit 0
+fi
+
+if ! echo "$LOOKS" | grep -qx "$1"; then
+  echo "Unknown look: $1. Choose from: $(echo $LOOKS)" >&2
+  exit 1
+fi
+
+mkdir -p "$(dirname "$LOOK_FILE")"
+echo "$1" > "$LOOK_FILE"
+sketchybar --reload

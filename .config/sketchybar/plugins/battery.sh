@@ -1,5 +1,7 @@
 #!/bin/bash
 
+source "$CONFIG_DIR/look.sh"
+
 BATTERY="$(pmset -g batt)"
 PERCENTAGE="$(echo "$BATTERY" | grep -Eo "\d+%" | cut -d% -f1)"
 
@@ -15,12 +17,12 @@ case "$PERCENTAGE" in
   *) ICON="􀛪" ;;
 esac
 
-COLOR=0xffffffff
+COLOR=$MUTED_COLOR
 
 if echo "$BATTERY" | grep -q "AC Power"; then
   ICON="􀢋"
 elif [ "$PERCENTAGE" -le 20 ]; then
-  COLOR=0xffff453a
+  COLOR=$RED
 fi
 
 sketchybar --set "$NAME" icon="${PERCENTAGE}%" label="$ICON" icon.color=$COLOR label.color=$COLOR

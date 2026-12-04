@@ -5,8 +5,7 @@ WIFI_DEVICE="$(echo "$HARDWARE_PORTS" | awk '/Hardware Port: Wi-Fi/ { getline; p
 WIRED_DEVICES="$(echo "$HARDWARE_PORTS" | awk '/Hardware Port:/ { port = $0 } /^Device:/ { if (port !~ /Wi-Fi|Bridge/) print $2 }')"
 
 show_glyph() {
-  sketchybar --set "$NAME" icon="$1" icon.width=dynamic padding_left=0 padding_right=0 \
-                           background.image.drawing=off
+  sketchybar --set "$NAME" icon="$1" icon.width=dynamic background.image.drawing=off
 }
 
 for DEVICE in $WIRED_DEVICES; do
@@ -32,6 +31,6 @@ else
   BARS=1
 fi
 
-sketchybar --set "$NAME" icon="" icon.width=22 padding_left=9 padding_right=5 \
+sketchybar --set "$NAME" icon="" icon.width=36 \
                          background.image="$CONFIG_DIR/icons/wifi_$BARS.png" \
                          background.image.drawing=on

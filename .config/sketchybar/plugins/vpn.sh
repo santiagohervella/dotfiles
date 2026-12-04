@@ -1,5 +1,7 @@
 #!/bin/bash
 
+source "$CONFIG_DIR/look.sh"
+
 VPNS=()
 
 if pgrep -qf acvc-openvpn; then
@@ -18,9 +20,9 @@ fi
 LABEL="$(IFS='+'; echo "${VPNS[*]}" | sed 's/+/ + /g')"
 
 if [ ${#VPNS[@]} -gt 1 ]; then
-  COLOR=0xffff453a
+  COLOR=$RED
 else
-  COLOR=0xffffffff
+  COLOR=$TEXT_COLOR
 fi
 
 sketchybar --set "$NAME" drawing=on label="$LABEL" icon.color=$COLOR label.color=$COLOR

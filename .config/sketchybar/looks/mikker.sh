@@ -1,0 +1,15 @@
+BAR_COLOR=0xff000000
+BAR_PADDING=10
+TEXT_COLOR=0xffffffff
+MUTED_COLOR=0xffcad3f5
+RED=0xfffda7a6
+YELLOW=0xffffe4bf
+LABEL_SIZE=14
+
+LOOK_GROUPS=(clock wifi battery bluetooth vpn input ram cpu)
+GROUP_EDGE=2
+GROUP_GAP=0
+GROUP_STYLE=""
+
+FRONT_APP_COLOR=$TEXT_COLOR
+FRONT_APP_STYLE=""

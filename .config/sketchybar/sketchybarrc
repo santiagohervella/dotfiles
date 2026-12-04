@@ -1,25 +1,25 @@
-#!/usr/bin/env sh
+#!/bin/bash
 
-WHITE=0xffffffff
-PILL="background.color=0xff000000 \
-background.height=30 \
-background.corner_radius=20 \
-background.border_width=2 \
-background.border_color=0x30ffffff \
-blur_radius=4"
+source "$CONFIG_DIR/look.sh"
+
+LABEL_FONT="SF Pro:Semibold:$LABEL_SIZE"
 
 sketchybar --hotload on
 
 sketchybar --bar \
   position=top \
   topmost=on \
-  color=0xff000000
+  color=$BAR_COLOR \
+  padding_left=$BAR_PADDING \
+  padding_right=$BAR_PADDING
 
 sketchybar --default \
   drawing=on \
   updates=on \
-  label.font="SF Pro:Semibold:13" \
+  label.font="$LABEL_FONT" \
+  label.color=$TEXT_COLOR \
   icon.font="SF Pro:Bold:15" \
+  icon.color=$TEXT_COLOR \
   padding_left=0 \
   padding_right=0 \
   click_script="$CONFIG_DIR/plugins/reveal_menu_bar.sh"
@@ -38,150 +38,175 @@ sketchybar --add item menu_bar_height left \
 
 sketchybar --add item front_app left \
            --set front_app \
-                 label.font="SF Pro:Semibold:14" \
-                 label.color=$WHITE \
+                 label.font="SF Pro:Semibold:$((LABEL_SIZE + 1))" \
+                 label.color=$FRONT_APP_COLOR \
                  label.padding_left=12 \
                  label.padding_right=12 \
                  icon.drawing=off \
                  script="$CONFIG_DIR/plugins/front_app.sh" \
            --subscribe front_app front_app_switched
 
-sketchybar --add item clock_period right \
-           --set clock_period \
-                 label.color=$WHITE \
-                 label.padding_left=3 \
-                 label.padding_right=14 \
-                 icon.drawing=off
+if [ -n "$FRONT_APP_STYLE" ]; then
+  sketchybar --add bracket front_app_group front_app \
+             --set front_app_group $FRONT_APP_STYLE
+fi
 
-sketchybar --add item clock_time right \
-           --set clock_time \
-                 label.font="SF Mono:Semibold:13" \
-                 label.color=$WHITE \
-                 label.padding_left=8 \
-                 label.padding_right=0 \
-                 icon.drawing=off
+add_clock() {
+  sketchybar --add item clock_period right \
+             --set clock_period \
+                   label.color=$MUTED_COLOR \
+                   label.padding_left=3 \
+                   label.padding_right=8 \
+                   icon.drawing=off
 
-sketchybar --add item clock right \
-           --set clock \
-                 label.color=$WHITE \
-                 label.padding_left=8 \
-                 label.padding_right=0 \
-                 icon.drawing=off
+  sketchybar --add item clock_time right \
+             --set clock_time \
+                   label.font="SF Mono:Semibold:$LABEL_SIZE" \
+                   label.color=$MUTED_COLOR \
+                   label.padding_left=8 \
+                   label.padding_right=0 \
+                   icon.drawing=off
 
-sketchybar --add item wifi right \
-           --set wifi \
-                 icon.font="SF Pro:Regular:16" \
-                 icon.padding_left=8 \
-                 icon.padding_right=8 \
-                 label.drawing=off \
-                 background.drawing=on \
-                 background.color=0x00000000 \
-                 background.image.scale=0.5 \
-                 update_freq=30 \
-                 script="$CONFIG_DIR/plugins/wifi.sh" \
-           --subscribe wifi wifi_change system_woke
+  sketchybar --add item clock right \
+             --set clock \
+                   label.color=$MUTED_COLOR \
+                   label.padding_left=8 \
+                   label.padding_right=0 \
+                   icon.drawing=off
 
-sketchybar --add item battery right \
-           --set battery \
-                 update_freq=120 \
-                 icon.font="SF Pro:Semibold:13" \
-                 icon.color=$WHITE \
-                 icon.padding_left=8 \
-                 icon.padding_right=6 \
-                 label.font="SF Pro:Regular:16" \
-                 label.color=$WHITE \
-                 label.padding_right=8 \
-                 script="$CONFIG_DIR/plugins/battery.sh" \
-           --subscribe battery power_source_change system_woke
+  MEMBERS+=(clock_period clock_time clock)
+}
 
-sketchybar --add item bluetooth right \
-           --set bluetooth \
-                 update_freq=10 \
-                 icon.font="SF Pro:Regular:16" \
-                 icon.color=$WHITE \
-                 icon.padding_left=8 \
-                 icon.padding_right=8 \
-                 label.color=$WHITE \
-                 label.padding_right=8 \
-                 label.drawing=off \
-                 click_script="" \
-                 script="$CONFIG_DIR/plugins/bluetooth.sh" \
-           --subscribe bluetooth system_woke mouse.clicked
+add_wifi() {
+  sketchybar --add item wifi right \
+             --set wifi \
+                   icon.font="SF Pro:Regular:16" \
+                   icon.padding_left=8 \
+                   icon.padding_right=8 \
+                   label.drawing=off \
+                   background.drawing=on \
+                   background.color=0x00000000 \
+                   background.image.scale=0.5 \
+                   update_freq=30 \
+                   script="$CONFIG_DIR/plugins/wifi.sh" \
+             --subscribe wifi wifi_change system_woke
 
-sketchybar --add item vpn right \
-           --set vpn \
-                 update_freq=10 \
-                 icon="􀞚" \
-                 icon.font="SF Pro:Regular:15" \
-                 icon.color=$WHITE \
-                 icon.padding_left=8 \
-                 icon.padding_right=4 \
-                 label.color=$WHITE \
-                 label.padding_right=8 \
-                 script="$CONFIG_DIR/plugins/vpn.sh" \
-           --subscribe vpn system_woke
+  MEMBERS+=(wifi)
+}
 
-sketchybar --add event input_change AppleSelectedInputSourcesChangedNotification \
-           --add item input right \
-           --set input \
-                 icon.drawing=off \
-                 label.color=$WHITE \
-                 label.padding_left=14 \
-                 label.padding_right=8 \
-                 script="$CONFIG_DIR/plugins/input.sh" \
-           --subscribe input input_change
+add_battery() {
+  sketchybar --add item battery right \
+             --set battery \
+                   update_freq=120 \
+                   icon.font="$LABEL_FONT" \
+                   icon.padding_left=8 \
+                   icon.padding_right=6 \
+                   label.font="SF Pro:Regular:16" \
+                   label.padding_right=8 \
+                   script="$CONFIG_DIR/plugins/battery.sh" \
+             --subscribe battery power_source_change system_woke
 
-sketchybar --add item pill_gap right \
-           --set pill_gap width=8
+  MEMBERS+=(battery)
+}
 
-sketchybar --add item ram right \
-           --set ram \
-                 update_freq=5 \
-                 icon="􀫦" \
-                 icon.font="SF Pro:Regular:15" \
-                 icon.padding_left=8 \
-                 icon.padding_right=6 \
-                 label.width=45 \
-                 label.align=right \
-                 label.padding_right=14 \
-                 script="$CONFIG_DIR/plugins/ram.sh"
+add_bluetooth() {
+  sketchybar --add item bluetooth right \
+             --set bluetooth \
+                   update_freq=10 \
+                   icon.font="SF Pro:Regular:16" \
+                   icon.padding_left=8 \
+                   icon.padding_right=8 \
+                   label.padding_right=8 \
+                   label.drawing=off \
+                   click_script="" \
+                   script="$CONFIG_DIR/plugins/bluetooth.sh" \
+             --subscribe bluetooth system_woke mouse.clicked
 
-sketchybar --add graph cpu right 40 \
-           --set cpu \
-                 update_freq=2 \
-                 icon="􀧓" \
-                 icon.font="SF Pro:Regular:15" \
-                 icon.color=$WHITE \
-                 icon.padding_left=14 \
-                 icon.padding_right=6 \
-                 graph.color=$WHITE \
-                 graph.fill_color=0x40ffffff \
-                 graph.line_width=1 \
-                 label.color=$WHITE \
-                 label.width=51 \
-                 label.align=right \
-                 label.padding_right=14 \
-                 background.height=20 \
-                 background.drawing=on \
-                 background.color=0x00000000 \
-                 script="$CONFIG_DIR/plugins/cpu.sh"
+  MEMBERS+=(bluetooth)
+}
 
-sketchybar --add bracket stats_group ram cpu \
-           --set stats_group $PILL
+add_vpn() {
+  sketchybar --add item vpn right \
+             --set vpn \
+                   update_freq=10 \
+                   icon="􀞚" \
+                   icon.font="SF Pro:Regular:15" \
+                   icon.padding_left=8 \
+                   icon.padding_right=4 \
+                   label.padding_right=8 \
+                   script="$CONFIG_DIR/plugins/vpn.sh" \
+             --subscribe vpn system_woke
 
-sketchybar --add bracket right_group \
-             clock_period \
-             clock_time \
-             clock \
-             wifi \
-             battery \
-             bluetooth \
-             vpn \
-             input \
-           --set right_group $PILL
+  MEMBERS+=(vpn)
+}
 
-sketchybar --add bracket left_app front_app \
-           --set left_app $PILL
+add_input() {
+  sketchybar --add event input_change AppleSelectedInputSourcesChangedNotification \
+             --add item input right \
+             --set input \
+                   icon.drawing=off \
+                   label.padding_left=8 \
+                   label.padding_right=8 \
+                   script="$CONFIG_DIR/plugins/input.sh" \
+             --subscribe input input_change
+
+  MEMBERS+=(input)
+}
+
+add_ram() {
+  sketchybar --add item ram right \
+             --set ram \
+                   update_freq=5 \
+                   icon="􀫦" \
+                   icon.font="SF Pro:Regular:15" \
+                   icon.padding_left=8 \
+                   icon.padding_right=6 \
+                   label.width=39 \
+                   label.align=right \
+                   label.padding_right=8 \
+                   script="$CONFIG_DIR/plugins/ram.sh"
+
+  MEMBERS+=(ram)
+}
+
+add_cpu() {
+  sketchybar --add graph cpu right 40 \
+             --set cpu \
+                   update_freq=2 \
+                   icon="􀧓" \
+                   icon.font="SF Pro:Regular:15" \
+                   icon.padding_left=8 \
+                   icon.padding_right=6 \
+                   graph.color=$TEXT_COLOR \
+                   graph.fill_color=0x40ffffff \
+                   graph.line_width=1 \
+                   label.width=45 \
+                   label.align=right \
+                   label.padding_right=8 \
+                   background.height=20 \
+                   background.drawing=on \
+                   background.color=0x00000000 \
+                   script="$CONFIG_DIR/plugins/cpu.sh"
+
+  MEMBERS+=(cpu)
+}
+
+for INDEX in "${!LOOK_GROUPS[@]}"; do
+  [ "$INDEX" -gt 0 ] && sketchybar --add item "gap.$INDEX" right --set "gap.$INDEX" width=$GROUP_GAP
+
+  MEMBERS=()
+  for UNIT in ${LOOK_GROUPS[$INDEX]}; do
+    "add_$UNIT"
+  done
+
+  sketchybar --set "${MEMBERS[0]}" padding_right=$GROUP_EDGE \
+             --set "${MEMBERS[${#MEMBERS[@]} - 1]}" padding_left=$GROUP_EDGE
+
+  if [ -n "$GROUP_STYLE" ]; then
+    sketchybar --add bracket "group.$INDEX" "${MEMBERS[@]}" \
+               --set "group.$INDEX" $GROUP_STYLE
+  fi
+done
 
 sketchybar --update
 
