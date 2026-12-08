@@ -31,6 +31,6 @@ else
   BARS=1
 fi
 
-sketchybar --set "$NAME" icon="" icon.width=36 \
+sketchybar --set "$NAME" icon="" icon.width=32 \
                          background.image="$CONFIG_DIR/icons/wifi_$BARS.png" \
                          background.image.drawing=on

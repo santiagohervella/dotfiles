@@ -61,7 +61,9 @@ add_clock() {
 
   sketchybar --add item clock_time right \
              --set clock_time \
-                   label.font="SF Mono:Semibold:$LABEL_SIZE" \
+                   label.font="$LABEL_FONT" \
+                   label.font.features=tnum \
+                   label.font.typographical_width=on \
                    label.color=$MUTED_COLOR \
                    label.padding_left=8 \
                    label.padding_right=0 \
@@ -187,7 +189,8 @@ add_top_processes() {
                      icon.font="SF Pro:Medium:$LABEL_SIZE" \
                      icon.width=242 \
                      icon.padding_left=44 \
-                     label.font="SF Mono:Medium:$((LABEL_SIZE - 1))" \
+                     label.font="SF Pro:Medium:$((LABEL_SIZE - 1))" \
+                     label.font.features=tnum \
                      label.color=$MUTED_COLOR \
                      label.width=82 \
                      label.align=right \
