@@ -6,7 +6,7 @@ RED=0xffff453a
 YELLOW=0xffffd60a
 LABEL_SIZE=14
 
-LOOK_GROUPS=(clock wifi battery bluetooth vpn input ram cpu)
+LOOK_GROUPS=(clock wifi battery audio vpn input ram cpu secure_input)
 GROUP_EDGE=2
 GROUP_GAP=0
 GROUP_STYLE=""

@@ -111,20 +111,31 @@ add_battery() {
   MEMBERS+=(battery)
 }
 
-add_bluetooth() {
-  sketchybar --add item bluetooth right \
-             --set bluetooth \
-                   update_freq=10 \
+add_audio() {
+  sketchybar --add item audio right \
+             --set audio \
+                   update_freq=2 \
                    icon.font="SF Pro:Regular:16" \
                    icon.padding_left=8 \
                    icon.padding_right=8 \
-                   label.padding_right=8 \
                    label.drawing=off \
                    click_script="" \
-                   script="$CONFIG_DIR/plugins/bluetooth.sh" \
-             --subscribe bluetooth system_woke mouse.clicked
+                   popup.align=right \
+                   popup.y_offset=6 \
+                   popup.height=28 \
+                   popup.blur_radius=30 \
+                   $POPUP_STYLE \
+                   script="$CONFIG_DIR/plugins/audio.sh" \
+             --subscribe audio volume_change system_woke mouse.clicked
 
-  MEMBERS+=(bluetooth)
+  sketchybar --add item audio.status popup.audio \
+             --set audio.status \
+                   icon.drawing=off \
+                   label.padding_left=12 \
+                   label.padding_right=12 \
+                   click_script="sketchybar --set audio popup.drawing=off"
+
+  MEMBERS+=(audio)
 }
 
 add_vpn() {
@@ -140,6 +151,22 @@ add_vpn() {
              --subscribe vpn system_woke
 
   MEMBERS+=(vpn)
+}
+
+add_secure_input() {
+  sketchybar --add item secure_input right \
+             --set secure_input \
+                   drawing=off \
+                   update_freq=2 \
+                   icon="􀎡" \
+                   icon.font="SF Pro:Regular:15" \
+                   icon.padding_left=8 \
+                   icon.padding_right=4 \
+                   label.padding_right=8 \
+                   script="$CONFIG_DIR/plugins/secure_input.sh" \
+             --subscribe secure_input system_woke
+
+  MEMBERS+=(secure_input)
 }
 
 add_input() {

@@ -12,6 +12,7 @@ homebrew_installed_packages:
   - awscli
   - cameroncooke/axe/axe # Drives the iOS Simulator for the ios-sim skill in purchase-categorizer-app
   - bat
+  - blueutil # Used by sketchybar audio plugin to connect AirPods
   - cloudflared
   - csvlens
   - dockutil
@@ -38,6 +39,7 @@ homebrew_installed_packages:
   - sc-im
   - starship
   - stow
+  - switchaudio-osx # Used by sketchybar audio plugin to read and switch audio output
   - terragrunt
   - tfenv # Manages terraform versions. Replaces installing terraform directly since I need to switch versions
   - tree-sitter-cli # Required by nvim 0.12+ according to this: https://www.qu8n.com/posts/treesitter-migration-guide-for-nvim-0-12
