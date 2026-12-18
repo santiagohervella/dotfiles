@@ -104,9 +104,6 @@ Without the `greedy` flag, apps that are set to autoupdate will not update via t
   - Fill in all the sensitive information in each macro that has "FILL ME IN" anywhere
   - Add the license (stored in 1Password)
   - In general settings, check the box to start Keyboard Maestro Engine at login
-- Bartender
-  - Add the license (stored in 1Password)
-  - In general settings, check the box to start Bartender at login
 - Choose, install, and use a global version of `node` using `nodenv`
   - To list all remote versions you can install, use `nodenv install --list-all`
 - Arc Browser
@@ -121,7 +118,6 @@ Without the `greedy` flag, apps that are set to autoupdate will not update via t
 - Give apps the proper permissions:
   - Accessibility
     - AltTab
-    - Bartender 5
     - Festivitas
     - Hammerspoon
     - Keyboard Maestro
@@ -148,7 +144,6 @@ Without the `greedy` flag, apps that are set to autoupdate will not update via t
     - zoom.us
   - Screen & System Audio Recording
     - AltTab
-    - Bartender 5
     - Arc
     - Keyboard Maestro
     - Tinycast
@@ -253,8 +248,6 @@ git apply my-cool-changes.patch
 # TODOs
 
 ## Done but needs to be tested
-
-- Bartender / menu bar spacing
 
 ## Required
 

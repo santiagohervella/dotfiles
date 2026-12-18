@@ -494,19 +494,6 @@ defaults write com.sindresorhus.Supercharge accidentalQuitPreventionHoldDuration
 defaults write com.sindresorhus.Supercharge accidentalQuitPreventionMode -string hold;
 
 ###############################################################################
-# Bartender - Base settings
-# Menu bar arrangements are set in ./.macos-work-only.sh
-# or ./.macos-personal-only.sh
-###############################################################################
-
-defaults write com.surteesstudios.Bartender ReduceMenuItemSpacing -int 1
-defaults write com.surteesstudios.Bartender SUEnableAutomaticChecks -int 0
-defaults write com.surteesstudios.Bartender ShowDivider -int 0
-defaults write com.surteesstudios.Bartender UseBartenderBar -int 1
-defaults write com.surteesstudios.Bartender bartenderBarDoesntAutohide -int 1
-defaults write com.surteesstudios.Bartender MouseOverMenuBarTogglesBartender -int 0
-
-###############################################################################
 # kdiff3
 ###############################################################################
 
@@ -576,7 +563,6 @@ uv tool install --python 3.12 posting
 # This way I don't have to duplicate the applescript line for each app
 apps_to_startup=(
   "AltTab"
-  "Bartender 6"
   "Hammerspoon"
   # "iStat Menus" # TODO: Does this need to be here?
   # "Karabiner-Elements" # TODO: Does this need to be here?

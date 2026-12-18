@@ -33,24 +33,6 @@ osascript -e 'tell application "Finder" to set desktop picture to POSIX file "/S
 sudo defaults write /Library/Preferences/com.apple.loginwindow UsesLargeDateTime -bool false
 defaults -currentHost write com.apple.screensaver showClock -bool false
 
-###############################################################################
-# Bartender
-###############################################################################
-
-# Get the directory where the script is located
-directory_of_macos_work_script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# Path to the ProfileSettings.plist file
-bartender_arrangement_path="$directory_of_macos_work_script/files/bartender/work-menu-bar-arrangement.plist"
-bartender_plist="$HOME/Library/Preferences/com.surteesstudios.Bartender.plist"
-
-# Skip if bartender has never been opened
-if [ -f "$bartender_plist" ]; then
-    /usr/libexec/PlistBuddy -c "Delete :ProfileSettings" "$bartender_plist"
-    # Merge only works with an existing key...
-    /usr/libexec/PlistBuddy -c "Add :ProfileSettings dict" "$bartender_plist"
-    /usr/libexec/PlistBuddy -c "Merge ${bartender_arrangement_path} :ProfileSettings" "$bartender_plist"
-fi
-
 # Found this nice shorthand loop here:
 # https://github.com/megalithic/dotfiles/blob/106a574767ec5dab29ac86e754396df5726d1085/macos#L598C1-L616C5
 # This way I don't have to duplicate the applescript line for each app

@@ -70,7 +70,6 @@ homebrew_cask_uninstalled_apps:
 common_homebrew_cask_apps:
   - 1password
   - alt-tab
-  - bartender
   - claude-code@latest
   - deskpad # Experiment: Dedicated floating desktop for screensharing on Zoom
   - easyfind
